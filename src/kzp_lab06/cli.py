@@ -38,6 +38,19 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _print_data_error(error: DataError) -> None:
+    """Виводить помилку даних у stderr з UTF-8."""
+    try:
+        sys.stderr.reconfigure(encoding="utf-8")
+    except (AttributeError, ValueError):
+        pass
+
+    print(
+        f"Помилка: {error}",
+        file=sys.stderr,
+    )
+
+
 def main(
     argv: list[str] | None = None,
 ) -> int:
@@ -54,10 +67,7 @@ def main(
             threshold=arguments.threshold,
         )
     except DataError as error:
-        print(
-            f"Помилка: {error}",
-            file=sys.stderr,
-        )
+        _print_data_error(error)
         return 2
 
     print(f"Звіт записано у: {arguments.output}")
