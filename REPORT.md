@@ -706,7 +706,7 @@ https://github.com/victoriiapopovych/meteostation/actions/runs/48980212304
 Git tag:
 
 ```text
-[ДОДАТИ URL v6.0.0 ПІСЛЯ СТВОРЕННЯ TAG]
+https://github.com/victoriiapopovych/meteostation/tree/v6.0.0
 ```
 
 Під час push-перевірки всі три операційні системи завершили роботу успішно.
