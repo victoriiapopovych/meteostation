@@ -79,8 +79,8 @@ CSV читається через стандартний модуль `csv` та
 Файл відкривається з параметрами:
 
 ```python
-encoding="utf-8"
-newline=""
+encoding = "utf-8"
+newline = ""
 ```
 
 `newline=""` залишає обробку роздільників рядків самому модулю `csv`.
@@ -178,20 +178,13 @@ wind >= 0
 Приклад list comprehension:
 
 ```python
-[
-    record
-    for record in records
-    if record["wind"] > threshold
-]
+[record for record in records if record["wind"] > threshold]
 ```
 
 Приклад set comprehension:
 
 ```python
-{
-    month
-    for month in months
-}
+{month for month in months}
 ```
 
 ---
@@ -331,8 +324,7 @@ threshold = 5.0
 Створено власний виняток:
 
 ```python
-class DataError(ValueError):
-    ...
+class DataError(ValueError): ...
 ```
 
 `DataError` використовується для очікуваних проблем вхідних даних:
