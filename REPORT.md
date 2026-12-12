@@ -694,7 +694,7 @@ kzp-lab06-wheel-macos-latest
 CI:
 
 ```text
-https://github.com/victoriiapopovych/meteostation/actions/runs/48980212304
+https://github.com/victoriiapopovych/meteostation/actions/runs/48990046706
 ```
 
 Wheel artifact:
@@ -737,16 +737,9 @@ develop-lab6 → python
 Посилання:
 
 ```text
-[ДОДАТИ URL ПІСЛЯ СТВОРЕННЯ PR]
+https://github.com/victoriiapopovych/meteostation/pull/40
 ```
 
-PR має містити:
-
-```text
-Closes #...
-```
-
-та результати локальних перевірок і CI.
 
 ---
 
