@@ -2,6 +2,7 @@
 
 import csv
 import math
+from collections.abc import Iterator
 from datetime import date
 from pathlib import Path
 
@@ -19,8 +20,8 @@ EXPECTED_FIELDS = [
 WeatherRecord = dict[str, object]
 
 
-def load_records(path: Path) -> list[WeatherRecord]:
-    """Читає CSV-файл і повертає типізовані погодні записи."""
+def iter_records(path: Path) -> Iterator[WeatherRecord]:
+    """Потоково читає CSV-файл і повертає погодні записи по одному."""
     try:
         with path.open(
             "r",
@@ -37,25 +38,27 @@ def load_records(path: Path) -> list[WeatherRecord]:
                     f"Неправильний заголовок CSV: очікується {','.join(EXPECTED_FIELDS)}"
                 )
 
-            records: list[WeatherRecord] = []
-
             try:
-                for row_number, row in enumerate(reader, start=2):
-                    records.append(
-                        _parse_row(
-                            row,
-                            row_number,
-                        )
+                for row_number, row in enumerate(
+                    reader,
+                    start=2,
+                ):
+                    yield _parse_row(
+                        row,
+                        row_number,
                     )
             except csv.Error as error:
                 raise DataError(f"Некоректний формат CSV: {error}") from error
-
-            return records
 
     except DataError:
         raise
     except (OSError, UnicodeError) as error:
         raise DataError(f"Не вдалося прочитати CSV-файл '{path}': {error}") from error
+
+
+def load_records(path: Path) -> list[WeatherRecord]:
+    """Читає CSV-файл і повертає всі записи як список."""
+    return list(iter_records(path))
 
 
 def _parse_row(
