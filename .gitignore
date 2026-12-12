@@ -34,3 +34,6 @@ Thumbs.db
 # Previous Java/local artifacts
 target/
 out/
+
+# Generated benchmark data
+data/benchmark-input.csv
