@@ -3,9 +3,9 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "kzp-lab06-meteostation"
-version = "6.0.0"
-description = "Weather station CSV data report for KZP Lab 6"
+name = "kzp-lab07-meteostation"
+version = "7.0.0"
+description = "Object-oriented weather station report for KZP Lab 7"
 requires-python = ">=3.11"
 
 [project.optional-dependencies]
@@ -16,10 +16,11 @@ dev = [
 ]
 
 [project.scripts]
-kzp-lab06 = "kzp_lab06.cli:main"
+kzp-lab07 = "kzp_lab07.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+include = ["kzp_lab07*"]
 
 [tool.pytest.ini_options]
 addopts = "-q"
