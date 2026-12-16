@@ -2497,19 +2497,13 @@ https://github.com/victoriiapopovych/meteostation
 Фінальний зелений CI Lab 7:
 
 ```text
-TODO: вставити URL фінального GitHub Actions run після фінального push/PR
-```
-
-Wheel artifact:
-
-```text
-TODO: вставити URL artifact після фінального CI
+https://github.com/victoriiapopovych/meteostation/actions/runs/49772687763
 ```
 
 Pull Request:
 
 ```text
-TODO: вставити URL PR develop-lab7 -> python
+https://github.com/victoriiapopovych/meteostation/pull/46
 ```
 
 Git tag:
@@ -2521,9 +2515,9 @@ TODO: вставити URL tag v7.0.0 після merge
 Результати ОС:
 
 ```text
-Ubuntu  — TODO: фінальний Success
-Windows — TODO: фінальний Success
-macOS   — TODO: фінальний Success
+Ubuntu  — Success
+Windows — Success
+macOS   — Success
 ```
 
 ---
@@ -2555,7 +2549,7 @@ Closes #45
 Посилання:
 
 ```text
-TODO: вставити URL фінального Pull Request
+https://github.com/victoriiapopovych/meteostation/pull/46
 ```
 
 У PR буде наведено:
