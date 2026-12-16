@@ -102,3 +102,24 @@ def test_cli_custom_threshold_changes_selection(tmp_path: Path) -> None:
     assert exit_code == 0
     assert "Відбір: wind > 7.00" in report
     assert "Кількість відібраних записів: 2" in report
+
+
+def test_cli_corrupted_csv_returns_two(
+    tmp_path: Path,
+    capsys,
+) -> None:
+    source = tmp_path / "corrupted.csv"
+    output = tmp_path / "summary.txt"
+
+    source.write_text(
+        'date,temperature,humidity,pressure,wind\n"2026-09-01,18.5,62.0,1013.2,3.4\n',
+        encoding="utf-8",
+    )
+
+    exit_code = main([str(source), str(output)])
+
+    captured = capsys.readouterr()
+
+    assert exit_code == 2
+    assert "Помилка:" in captured.err
+    assert not output.exists()
