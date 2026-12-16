@@ -2509,7 +2509,7 @@ https://github.com/victoriiapopovych/meteostation/pull/46
 Git tag:
 
 ```text
-TODO: вставити URL tag v7.0.0 після merge
+https://github.com/victoriiapopovych/meteostation/releases/tag/v7.0.0
 ```
 
 Результати ОС:
