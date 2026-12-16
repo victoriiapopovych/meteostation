@@ -1,6 +1,7 @@
 """Формування текстового звіту Lab 7 із сумісністю Lab 6."""
 
 from pathlib import Path
+from kzp_lab07.report_context import ReportFile
 
 from kzp_lab07.analysis import (
     DEFAULT_WIND_THRESHOLD,
@@ -76,7 +77,5 @@ def write_report(
     threshold: float = DEFAULT_WIND_THRESHOLD,
 ) -> None:
     """Записує UTF-8 звіт із LF-роздільниками."""
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-
-    with output_path.open("w", encoding="utf-8", newline="\n") as target:
+    with ReportFile(output_path) as target:
         target.write(build_report(records, threshold))
