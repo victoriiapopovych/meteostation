@@ -1,13 +1,15 @@
 """Порівняння пам'яті словникової та об'єктної моделей."""
 
 import argparse
+import csv
 import tracemalloc
 from collections.abc import Callable
+from datetime import date
 from pathlib import Path
 from typing import TypeVar
 
-from kzp_lab06.loader import load_records as load_dict_records
 from kzp_lab07.loader import load_records as load_object_records
+from kzp_lab07.models import WeatherReading
 
 
 T = TypeVar("T")
@@ -26,7 +28,30 @@ def measure_peak_memory(operation: Callable[[], T]) -> tuple[T, int]:
     return result, peak
 
 
-def normalize_dict_records(records: list[dict[str, object]]) -> list[tuple[object, ...]]:
+def load_dict_records(path: Path) -> list[dict[str, object]]:
+    """Завантажує CSV у словникову модель для контрольного порівняння."""
+    records: list[dict[str, object]] = []
+
+    with path.open("r", encoding="utf-8", newline="") as source:
+        reader = csv.DictReader(source, strict=True)
+
+        for row in reader:
+            records.append(
+                {
+                    "date": date.fromisoformat(row["date"]),
+                    "temperature": float(row["temperature"]),
+                    "humidity": float(row["humidity"]),
+                    "pressure": float(row["pressure"]),
+                    "wind": float(row["wind"]),
+                }
+            )
+
+    return records
+
+
+def normalize_dict_records(
+    records: list[dict[str, object]],
+) -> list[tuple[object, ...]]:
     """Перетворює словникові записи у стабільне представлення."""
     return [
         (
@@ -40,7 +65,9 @@ def normalize_dict_records(records: list[dict[str, object]]) -> list[tuple[objec
     ]
 
 
-def normalize_object_records(records: list[object]) -> list[tuple[object, ...]]:
+def normalize_object_records(
+    records: list[WeatherReading],
+) -> list[tuple[object, ...]]:
     """Перетворює об'єктні записи у стабільне представлення."""
     return [
         (
